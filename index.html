@@ -234,8 +234,7 @@ footer .adminlink{opacity:.65;font-size:.85rem}
   <button class="skip" onclick="closeIntro()">এড়িয়ে যান ✕</button>
   <div class="stage">
     <div class="cagebox" id="cagebox">
-      <img src="img/cage.jpg" alt="কাঠের খাঁচায় দেশি মুরগি">
-      <div class="door">🐔</div>
+      <img src="img/coop-gate.jpg" alt="কাঠের ঘরে দেশি মুরগি">
       <div class="hen" style="left:46%;top:52%;--tx:-160px;--ty:60px"></div>
       <div class="hen" style="left:50%;top:55%;--tx:150px;--ty:80px;animation-delay:.25s"></div>
       <div class="hen" style="left:48%;top:50%;--tx:-60px;--ty:130px;animation-delay:.5s"></div>
@@ -244,6 +243,7 @@ footer .adminlink{opacity:.65;font-size:.85rem}
     <h2>বাড়ির মুরগি</h2>
     <p>প্রকৃতির যত্নে, আমাদের বাড়ির মুরগি</p>
     <button class="btn gold" id="releaseBtn" onclick="releaseHens()">🐔 মুরগিগুলোকে ছেড়ে দাও</button>
+    <p style="margin-top:10px;font-size:.9rem">অথবা নিচে স্ক্রল করুন ↓</p>
   </div>
 </div>
 
@@ -579,24 +579,38 @@ function waNum() { return (DB.settings.whatsapp || "01704081819").replace(/\D/g,
 function waLink(text) { return "https://wa.me/" + waNum() + (text ? "?text=" + encodeURIComponent(text) : ""); }
 
 /* ---------- INTRO ---------- */
-let introDone = false;
+let introDone = false, introVideo = null, introStarted = false;
 function initIntro() {
   if (!DB.features.intro || sessionStorage.getItem("bm_intro_seen")) { $("intro").classList.add("hide"); return; }
   document.body.style.overflow = "hidden";
-  // যদি intro.mp4 থাকে, সেটা চলবে (আসল ভিডিও)
+  // intro.mp4 থাকলে: বাটন বা স্ক্রলে ভিডিও চলবে, শেষ হলে সাইট খুলবে
   fetch("intro.mp4", { method: "HEAD" }).then(r => {
     if (r.ok) {
       const box = $("cagebox");
-      box.innerHTML = '<video src="intro.mp4" muted playsinline loop autoplay></video>';
-      $("releaseBtn").textContent = "🐔 খামারে ঢুকুন";
+      box.innerHTML = '<video id="introVid" src="intro.mp4" poster="img/coop-gate.jpg" playsinline preload="auto"></video>';
+      introVideo = $("introVid");
+      introVideo.addEventListener("ended", closeIntro);
     }
   }).catch(() => {});
+  // স্ক্রল / সোয়াইপ করলেও ইন্ট্রো শুরু হবে
+  const go = () => { if (!introStarted && !$("intro").classList.contains("hide")) releaseHens(); };
+  window.addEventListener("wheel", go, { passive: true });
+  let ty = null;
+  window.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener("touchmove", e => { if (ty !== null && ty - e.touches[0].clientY > 40) go(); }, { passive: true });
 }
 function releaseHens() {
+  if (introStarted) return; introStarted = true;
   const intro = $("intro");
   intro.classList.add("open");
   playCluck();
-  setTimeout(closeIntro, 2400);
+  if (introVideo) {
+    introVideo.muted = false;
+    introVideo.play().catch(() => { introVideo.muted = true; introVideo.play().catch(() => {}); });
+    setTimeout(closeIntro, 9000); // সুরক্ষা: ভিডিও আটকে গেলে
+  } else {
+    setTimeout(closeIntro, 2400);
+  }
 }
 function closeIntro() {
   if (introDone) return; introDone = true;
