@@ -225,7 +225,8 @@ article[data-component-id="card-elevated"] .bm-offer-cd{color:#fff !important;ba
 .bm-inforow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0;color:#33475c}
 .bm-inforow b{color:var(--bm-ink);font-weight:600}
 .bm-imo-btn{background:#00AEEF !important;color:#fff !important}
-.bm-foot-imo{display:inline-flex;align-items:center;gap:6px;background:#00AEEF;color:#fff !important;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;margin-top:8px}
+.bm-foot-col a.bm-foot-imo{display:inline-flex;align-items:center;gap:7px;background:#00AEEF;color:#fff !important;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;margin-top:8px}
+.bm-foot-imo svg{flex:0 0 auto;display:block}
 .bm-rev b{font-size:12px}
 .bm-stars{color:#f5a623;font-size:13px}
 .bm-drawer{position:fixed;top:0;right:-320px;width:300px;max-width:86vw;height:100%;background:#fff;z-index:90;transition:right .25s;box-shadow:-6px 0 24px rgba(29,43,58,.18);padding:16px;box-sizing:border-box;overflow:auto}
@@ -343,6 +344,20 @@ article[data-component-id="card-elevated"] .bm-offer-cd{color:#fff !important;ba
 .bm-hero-live .bm-chick,.bm-hero-live .bm-chick img{animation-play-state:running}
 @keyframes bmWalk{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(var(--wx,60px)) scaleX(1)}50%{transform:translateX(var(--wx,60px)) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
 @keyframes bmPeck{0%,55%,100%{transform:rotate(0deg) translateY(0)}65%{transform:rotate(14deg) translateY(3px)}75%{transform:rotate(0deg) translateY(0)}85%{transform:rotate(11deg) translateY(2px)}}
+
+/* ===== Full-screen views: product detail + admin panel (flush from top, no blank gap) ===== */
+#bmProductModal,#bmAdminModal{background:#fff;align-items:stretch;justify-content:stretch;max-width:none !important}
+#bmProductModal .bm-sheet,#bmAdminModal .bm-sheet{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;margin:0}
+@media (min-width:768px){
+  #bmProductModal .bm-sheet{border-radius:0;margin-bottom:0;padding-left:max(16px,calc((100% - 640px)/2));padding-right:max(16px,calc((100% - 640px)/2))}
+  #bmAdminModal .bm-sheet{border-radius:0;margin-bottom:0;padding-left:max(16px,calc((100% - 880px)/2));padding-right:max(16px,calc((100% - 880px)/2))}
+}
+/* imo icon: crisp blue rounded square + white "imo" */
+.bm-imo-ic{vertical-align:-5px;flex:none}
+.bm-imo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+/* products per row: 1-per-row mode (admin setting) */
+.bm-grid.bm-1col{grid-template-columns:1fr}
+@media (min-width:768px){.bm-grid.bm-1col{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body class="min-h-[884px] bg-gradient-to-b from-sky-top via-sky-mid to-sky-bottom text-ink-navy font-body antialiased flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -798,7 +813,7 @@ function defaults(){
     reviews:{desi:[{name:"রফিকুল ইসলাম",text:"মুরগি একদম দেশি, স্বাদ অসাধারণ।",stars:5,hidden:false}]},
     videos:[],
     stats:[{label:"",value:""},{label:"",value:""},{label:"",value:""},{label:"",value:""}],
-    settings:{siteName:"বাড়ির মুরগি",whatsapp:"01704081819",imo:"01704081819",facebook:"https://www.facebook.com/61584014161081",address:"বাড়ি থেকে নিয়ে যাবেন — মজুমদার বাড়ি, মুফতি মাহমুদুল্লাহ সাহেবের ঘর। যোগাযোগ: সাকিব",heroPill:"বিশুদ্ধ ও স্বাস্থ্যকর",heroSub:"আপনার পরিবারের জন্য নিরাপদ খাবার",aboutText:"আমাদের বাড়িতে পরম যত্নে প্রাকৃতিক পরিবেশে মুরগি পালন করা হয়।\nসেই মুরগির টাটকা ডিম ও সুস্থ-সবল দেশি মুরগি পৌঁছে দিতেই আমাদের এই ছোট্ট উদ্যোগ।\nকোনো হরমোন বা ক্ষতিকর কেমিক্যাল ছাড়াই, প্রাকৃতিকভাবে বেড়ে ওঠা মুরগি সরাসরি আমাদের বাড়ি থেকে আপনার ঘরে।\nবিশুদ্ধতা, সততা ও যত্নই আমাদের প্রতিশ্রুতি।",delivery:60,orderOn:true,pin:"2026",offer:{on:true,pid:"desi",name:"দেশি মুরগি (১ কেজি)",price:220,endAt:""}}
+    settings:{siteName:"বাড়ির মুরগি",whatsapp:"01704081819",imo:"01704081819",facebook:"https://www.facebook.com/61584014161081",address:"বাড়ি থেকে নিয়ে যাবেন — মজুমদার বাড়ি, মুফতি মাহমুদুল্লাহ সাহেবের ঘর। যোগাযোগ: সাকিব",heroPill:"বিশুদ্ধ ও স্বাস্থ্যকর",heroSub:"আপনার পরিবারের জন্য নিরাপদ খাবার",aboutText:"আমাদের বাড়িতে পরম যত্নে প্রাকৃতিক পরিবেশে মুরগি পালন করা হয়।\nসেই মুরগির টাটকা ডিম ও সুস্থ-সবল দেশি মুরগি পৌঁছে দিতেই আমাদের এই ছোট্ট উদ্যোগ।\nকোনো হরমোন বা ক্ষতিকর কেমিক্যাল ছাড়াই, প্রাকৃতিকভাবে বেড়ে ওঠা মুরগি সরাসরি আমাদের বাড়ি থেকে আপনার ঘরে।\nবিশুদ্ধতা, সততা ও যত্নই আমাদের প্রতিশ্রুতি।",delivery:60,orderOn:true,perRow:2,pin:"2026",offer:{on:true,pid:"desi",name:"দেশি মুরগি (১ কেজি)",price:220,endAt:""}}
   };
 }
 
@@ -821,6 +836,7 @@ try{
   _d.products.forEach(dp=>{ const ex=DB.products.find(x=>x.id===dp.id); if(!ex) return; if(!ex.desc||ex.desc.length<50) ex.desc=dp.desc; if((!ex.imgs||ex.imgs.length<2)&&dp.imgs&&dp.imgs.length>1) ex.imgs=dp.imgs; });
   if(!DB.settings.imo) DB.settings.imo=_s.imo||"01704081819";
   if(DB.settings.orderOn===undefined) DB.settings.orderOn=true;
+  if(DB.settings.perRow===undefined) DB.settings.perRow=2;
 }catch(e){}
 let cart={}; try{cart=JSON.parse(localStorage.getItem(LSC))||{}}catch(e){}
 let wish=[]; try{wish=JSON.parse(localStorage.getItem(LSW))||[]}catch(e){}
@@ -899,6 +915,7 @@ function pcard(p){
 }
 function renderProducts(){
   const g=$("#bmProductGrid"); if(!g) return;
+  g.classList.toggle("bm-1col", Number(DB.settings.perRow)===1);
   const list=visibleProducts();
   g.innerHTML=list.map(pcard).join("");
   $("#bmProductEmpty").style.display=list.length?"none":"block";
@@ -956,6 +973,7 @@ function openProduct(id){
       <button type="button" class="bm-btn alt" data-bm-rvadd="${esc(p.id)}" style="width:100%">রিভিউ দিন</button>
     </div>`;
   openOverlay("#bmProductModal");
+  const _ps=$("#bmProductSheet"); if(_ps) _ps.scrollTop=0;
   history.replaceState(null,"","#product-"+id);
   document.title=p.name+" — বাড়ির মুরগি";
   let gIdx=0; const pdImg=$("#bmPdImg");
@@ -1043,7 +1061,7 @@ function openOrder(items){
         <div class="bm-fld"><label>মোবাইল নম্বর *</label><input id="bmOPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
         <div class="bm-fld"><label>গ্রামের নাম *</label><input id="bmOVillage" placeholder="গ্রামের নাম"></div>
         <button type="button" class="bm-btn" id="bmOSend" style="width:100%">WhatsApp-এ অর্ডার পাঠান</button>
-        <button type="button" class="bm-btn bm-imo-btn" id="bmOSendImo" style="width:100%;margin-top:8px">imo-তে অর্ডার পাঠান</button>
+        <button type="button" class="bm-btn bm-imo-btn" id="bmOSendImo" style="width:100%;margin-top:8px">${BM_IMO_SVG} imo-তে অর্ডার পাঠান</button>
         <p id="bmImoNote" style="display:none;font-size:12px;color:#0077A8;margin-top:8px;line-height:1.6">অর্ডারের লেখা কপি হয়েছে, imo-তে পেস্ট করে পাঠান।</p>
         <div class="bm-pickup-note">📍 ${esc(DB.settings.address||"")}</div>
       </div>`;
@@ -1193,7 +1211,7 @@ function wireHis(){
 
 /* ---------- admin (KS-trig level) ---------- */
 let adminTab="dash", editPid=null, editCatId=null, editRevKey=null, editVidIdx=null, adminImgs=[], adminQ="", adminVideoData="";
-function openAdmin(tab){ adminTab=tab||"dash"; openOverlay("#bmAdminModal"); renderAdmin(); }
+function openAdmin(tab){ adminTab=tab||"dash"; openOverlay("#bmAdminModal"); const _as=$("#bmAdminModal .bm-sheet"); if(_as) _as.scrollTop=0; renderAdmin(); }
 function reviewCount(){ return Object.values(DB.reviews||{}).reduce((a,rs)=>a+rs.length,0); }
 function renderAdmin(){
   $$("#bmAdminTabs .bm-tab").forEach(t=>{ t.classList.toggle("on",t.dataset.bmTab===adminTab); t.onclick=()=>{ adminTab=t.dataset.bmTab; editPid=null; editCatId=null; editRevKey=null; editVidIdx=null; renderAdmin(); }; });
@@ -1408,6 +1426,8 @@ function renderAdmin(){
       <div class="bm-fld"><label>আমাদের সম্পর্কে লেখা</label><textarea id="aSAbout" rows="4">${esc(s.aboutText||"")}</textarea></div>
       <div class="bm-sec-title">অর্ডার সিস্টেম</div>
       <label class="bm-check"><input type="checkbox" id="aOrderOn" ${s.orderOn!==false?"checked":""}> অর্ডার সিস্টেম চালু (বন্ধ থাকলে "অর্ডার করুন"-এর বদলে "যোগাযোগ করুন" দেখাবে)</label>
+      <div class="bm-sec-title">পণ্য সারি</div>
+      <div class="bm-fld"><label>প্রতি সারিতে পণ্য</label><select id="aSPerRow"><option value="2" ${Number(s.perRow)===1?"":"selected"}>২টা করে</option><option value="1" ${Number(s.perRow)===1?"selected":""}>১টা করে</option></select></div>
       <div class="bm-sec-title">অফার কার্ড</div>
       <label class="bm-check"><input type="checkbox" id="aOOn" ${o.on?"checked":""}> অফার কার্ড দেখাবে</label>
       <div class="bm-fld" style="margin-top:8px"><label>অফারের পণ্য</label><select id="aOPid">${DB.products.map(p=>`<option value="${esc(p.id)}" ${o.pid===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div>
@@ -1430,6 +1450,7 @@ function renderAdmin(){
       s.aboutText=$("#aSAbout").value.trim();
       s.delivery=Number(bn2en($("#aSDel").value))||0;
       const _ooEl=$("#aOrderOn"); if(_ooEl) s.orderOn=_ooEl.checked;
+      const _prEl=$("#aSPerRow"); if(_prEl) s.perRow=Number(_prEl.value)===1?1:2;
       const np=bn2en($("#aSPin").value.trim()); if(np) s.pin=np;
       const endRaw=$("#aOEnd").value;
       s.offer={on:$("#aOOn").checked,pid:$("#aOPid").value,name:$("#aOName").value.trim(),price:Number(bn2en($("#aOPrice").value))||0,endAt:endRaw?new Date(endRaw).toISOString():""};
@@ -1554,9 +1575,9 @@ function initDesktop(){
 }
 
 /* ---------- footer + contact ---------- */
-const BM_IMO_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6-.1.8-.4 1.9-1 2.7 0 0 2.2-.3 3.7-1.4 1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm-4 10.2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
+const BM_IMO_SVG='<svg class="bm-imo-ic" width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#00AEEF" stroke="#ffffff" stroke-width="3"/><text x="24" y="32" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">imo</text></svg>';
 function orderOn(){ return DB.settings.orderOn!==false; }
-function openContact(){ const wa=bn2en(DB.settings.whatsapp||"01704081819").replace(/[^0-9]/g,""); const cw=$("#bmCWhats"); if(cw) cw.href="https://wa.me/88"+wa; const ci=$("#bmCImo"); if(ci) ci.href=imoLink(); const cc=$("#bmCCall"); if(cc) cc.href="tel:+88"+wa; openOverlay("#bmContactModal"); }
+function openContact(){ const wa=bn2en(DB.settings.whatsapp||"01704081819").replace(/[^0-9]/g,""); const cw=$("#bmCWhats"); if(cw) cw.href="https://wa.me/88"+wa; const ci=$("#bmCImo"); if(ci){ ci.href=imoLink(); ci.innerHTML=BM_IMO_SVG+" imo-তে মেসেজ"; } const cc=$("#bmCCall"); if(cc) cc.href="tel:+88"+wa; openOverlay("#bmContactModal"); }
 function imoNum(){ return bn2en(DB.settings.imo||DB.settings.whatsapp||"01704081819").replace(/[^0-9]/g,""); }
 function imoLink(){ const n=imoNum(); return "imo://chat?phone=88"+n; }
 const BM_FB_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>';
@@ -1592,7 +1613,7 @@ function renderFooter(){
       </div>
     </div>
     <div class="bm-foot-bottom">
-      <span>© 2026 ${esc(sn)} — সর্বস্বত্ব সংরক্ষিত</span>
+      <span>© ${esc(sn)} — সর্বস্বত্ব সংরক্ষিত</span>
       <a href="#" id="bmAdminLink">2026</a>
     </div>`;
   foot.querySelectorAll("[data-bm-fnav]").forEach(a=>a.onclick=()=>{ const w=a.dataset.bmFnav; if(w==="about") scrollToSec("#bmAboutSec"); else if(w==="contact") scrollToSec("#bmContactSec"); else navTo(w); });
@@ -1631,8 +1652,10 @@ function initHeroScene(){
     videoEl.preload="auto";
     videoEl.setAttribute("playsinline",""); videoEl.setAttribute("muted",""); videoEl.setAttribute("preload","auto");
     wrap.insertBefore(videoEl, heroImg);
-    // keep the still scene visible until the video can actually play — no black gap, instant scene
-    videoEl.addEventListener("canplay",()=>{ heroImg.style.display="none"; videoEl.play().catch(()=>{}); },{once:true});
+    // video poster = same hero image, so hide the still image immediately — exactly ONE scene, no black gap
+    heroImg.style.display="none";
+    videoEl.addEventListener("canplay",()=>{ videoEl.play().catch(()=>{}); },{once:true});
+    videoEl.addEventListener("error",()=>{ heroImg.style.display=""; videoEl.remove(); },{once:true});
     if(window.matchMedia("(min-width:768px)").matches) videoEl.classList.add("bm-slide","on");
   } else {
     // fallback: transparent chicken cutouts walking + pecking over the hero scene
