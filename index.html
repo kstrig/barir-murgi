@@ -681,6 +681,9 @@ function initIntro() {
   // না থাকলে intro.mp4 (object-fit:cover) ফলব্যাক
   const portrait = window.matchMedia("(orientation: portrait)").matches;
   if (portrait) {
+    const pimg = document.querySelector("#intro .poster");
+    if (pimg) pimg.src = "img/coop-portrait.jpg";
+    v.poster = "img/coop-portrait.jpg";
     fetch("intro-mobile.mp4", { method: "HEAD" }).then(r => {
       if (r.ok) v.src = "intro-mobile.mp4";
       try { v.load(); } catch (e) {}
