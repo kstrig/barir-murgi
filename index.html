@@ -724,8 +724,8 @@ function defaults(){
 }
 let DB;
 try{ DB=JSON.parse(localStorage.getItem(LS))||defaults(); }catch(e){ DB=defaults(); }
-// Boss's order: that word must not appear — strip it from any saved texts too
-try{ (DB.products||[]).forEach(p=>{ if(p.desc) p.desc=p.desc.replace(/\u0996\u09be\u0981\u099f\u09bf\s*/g,""); if(p.name) p.name=p.name.replace(/\u0996\u09be\u0981\u099f\u09bf\s*/g,""); }); Object.values(DB.reviews||{}).forEach(rs=>rs.forEach(r=>{ if(r.text) r.text=r.text.replace(/\u0996\u09be\u0981\u099f\u09bf\s*/g,""); })); }catch(e){}
+// Boss's order: that word must not appear — strip it from EVERY saved text (products, reviews, categories, settings incl. offer/seoD, videos, stats)
+try{ const _bw=/\u0996[\u09be\u0981]{2}\u099f\u09bf\s*/g; const _strip=v=>{ if(typeof v==="string") return v.replace(_bw,""); if(Array.isArray(v)) return v.map(_strip); if(v&&typeof v==="object"){ Object.keys(v).forEach(k=>{ v[k]=_strip(v[k]); }); } return v; }; _strip(DB); }catch(e){}
 if(!DB.products||!DB.settings) DB=defaults();
 let cart={}; try{cart=JSON.parse(localStorage.getItem(LSC))||{}}catch(e){}
 let wish=[]; try{wish=JSON.parse(localStorage.getItem(LSW))||[]}catch(e){}
@@ -1139,6 +1139,8 @@ function initDesktop(){
   if(brandSpans[1]) brandSpans[1].textContent="মুরগি";
   $$("p").forEach(p=>{ if(p.textContent.includes("\u0996\u09be\u0981\u099f\u09bf ও মানসম্মত")) p.textContent=p.textContent.replace("\u0996\u09be\u0981\u099f\u09bf ও মানসম্মত","মানসম্মত"); });
   document.title="বাড়ির মুরগি";
+  // SEO description (clean text; Boss's order — that word must not appear)
+  if(!document.querySelector('meta[name="description"]')){ const md=document.createElement("meta"); md.name="description"; md.content="বাড়ির মুরগি — যত্নে পালিত দেশি মুরগি ও টাটকা ডিম, সরাসরি আমাদের বাড়ি থেকে গ্রামে হোম ডেলিভারি।"; document.head.appendChild(md); }
   // header logo: Boss's new ChatGPT logo (square badge crop); his AIDA link is sign-in-walled
   const logoImg=$('header a[href="#home"] img'); if(logoImg){ logoImg.src="img/logo-header.png"; logoImg.alt="বাড়ির মুরগি"; }
   const fav=document.createElement("link"); fav.rel="icon"; fav.type="image/png"; fav.href="img/favicon.png"; document.head.appendChild(fav);
