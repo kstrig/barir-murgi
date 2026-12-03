@@ -202,6 +202,14 @@ header{position:sticky;top:0;z-index:100;padding:10px 0 4px;background:linear-gr
 .offercard .oc-p{color:#5a6b5f;font-size:.92rem}
 .offercard .oc-pr{color:#128a2e;font-weight:700;font-size:1.18rem}
 .offercard .oc-a{width:34px;height:34px;flex:none;border-radius:50%;background:#eaf6ec;color:var(--leaf2);display:grid;place-items:center;font-weight:700;margin-left:2px}
+/* অফার কাউন্টডাউন টাইমার (Admin থেকে শেষের সময় সেট করলে দেখাবে) */
+.oc-timer{display:flex;align-items:center;gap:5px;margin-top:7px;flex-wrap:wrap}
+.oc-timer .tm-lab{font-size:.8rem;font-weight:700;color:#c2410c;white-space:nowrap;flex-basis:100%}
+.oc-timer .tm-box{display:flex;flex-direction:column;align-items:center;background:#17351f;color:#fff;border-radius:8px;padding:3px 0 2px;min-width:36px;line-height:1.1}
+.oc-timer .tm-box b{font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums}
+.oc-timer .tm-box i{font-style:normal;font-size:.6rem;color:#bfe6c8}
+.oc-timer .tm-sep{font-weight:700;color:#17351f}
+@media(max-width:640px){.oc-timer .tm-box{min-width:32px}.oc-timer .tm-box b{font-size:.9rem}}
 .trustcard{position:relative;z-index:2;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(31,122,51,.12);border:1px solid #e6f2e6;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;overflow:hidden}
 .trustcard .ti{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:20px 10px 16px}
 .trustcard .ti + .ti{border-left:1px solid #edf4ec}
@@ -215,7 +223,7 @@ header{position:sticky;top:0;z-index:100;padding:10px 0 4px;background:linear-gr
   .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.3) 42%,rgba(255,255,255,0) 68%)}
   .hero-grid{grid-template-columns:1fr;padding-top:26px;min-height:0}
   .hero h1{font-size:clamp(2.3rem,9vw,3rem)}
-  .offercard{position:static;margin-top:20px;max-width:340px}
+  .offercard{position:relative;z-index:4;margin-top:20px;max-width:340px}
   .trustcard .ti{padding:14px 4px 12px;gap:4px}
   .trustcard .tic{width:42px;height:42px;font-size:1.2rem}
   .trustcard .ti b{font-size:.8rem}
@@ -440,18 +448,20 @@ footer .adminlink{opacity:.6;font-size:.85rem}
 .abtn.red{background:#fbe3da;color:#b03a1e}
 .abtn.grn{background:var(--green);color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .grp{font-weight:700;color:var(--leaf2);font-size:1rem;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #e6f2e6}
+form .hint{font-size:.82rem;color:var(--mute);margin-top:4px}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
 .switch{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .switch input{width:20px;height:20px;accent-color:var(--green)}
 .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:.95rem}
 /* কাঠের সাইনবোর্ড — অক্ষর একে একে ভেসে ওঠে */
-.woodsign{position:absolute;left:4%;bottom:19%;z-index:3;background:linear-gradient(180deg,#a9743f,#8a5a2e);border:3px solid #6f4522;border-radius:10px;padding:10px 18px 12px;box-shadow:0 10px 24px rgba(60,35,10,.35),inset 0 2px 0 rgba(255,255,255,.18);transform:rotate(-3deg);text-align:center;pointer-events:none}
+.woodsign{position:absolute;left:4%;bottom:19%;z-index:1;background:linear-gradient(180deg,#a9743f,#8a5a2e);border:3px solid #6f4522;border-radius:10px;padding:10px 18px 12px;box-shadow:0 10px 24px rgba(60,35,10,.35),inset 0 2px 0 rgba(255,255,255,.18);transform:rotate(-3deg);text-align:center;pointer-events:none}
 .woodsign::before,.woodsign::after{content:"";position:absolute;top:-26px;width:8px;height:26px;background:#6f4522;border-radius:3px}
 .woodsign::before{left:18%}.woodsign::after{right:18%}
 .ws-line{display:block;font-weight:800;color:#fff8ec;font-size:1.15rem;line-height:1.5;text-shadow:0 2px 3px rgba(0,0,0,.35);letter-spacing:.5px;white-space:nowrap}
 .ws-line .ch{display:inline-block;opacity:0;transform:translateY(14px) scale(.6);transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .ws-line.go .ch{opacity:1;transform:translateY(0) scale(1)}
-@media(max-width:640px){.woodsign{left:3%;bottom:23%;padding:7px 12px 9px}.ws-line{font-size:.95rem}}
+@media(max-width:640px){.woodsign{left:3%;bottom:20%;padding:7px 12px 9px}.ws-line{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -528,7 +538,7 @@ footer .adminlink{opacity:.6;font-size:.85rem}
       </div>
       <a class="offercard" href="#products">
         <span class="oc-ic">🔥</span>
-        <span class="oc-tx"><span class="oc-t" id="offerText">আজকের অফার!</span><span class="oc-p" id="offerProduct">দেশি মুরগি</span><span class="oc-pr" id="offerPrice">কেজি মাত্র ৳২২০</span></span>
+        <span class="oc-tx"><span class="oc-t" id="offerText">আজকের অফার!</span><span class="oc-p" id="offerProduct">দেশি মুরগি</span><span class="oc-pr" id="offerPrice">কেজি মাত্র ৳২২০</span><span class="oc-timer" id="offerTimer" style="display:none"></span></span>
         <span class="oc-a">→</span>
       </a>
     </div>
@@ -868,7 +878,7 @@ const DEFAULT_DATA = {
     brand: "বাড়ির মুরগি",
     heroTitle: "খাঁটি দেশি মুরগি",
     heroSub: "আপনার পরিবারের জন্য নিরাপদ ও পুষ্টিকর",
-    offerText: "আজকের অফার!", offerProduct: "দেশি মুরগি", offerPrice: "কেজি মাত্র ৳২২০",
+    offerText: "আজকের অফার!", offerProduct: "দেশি মুরগি", offerPrice: "কেজি মাত্র ৳২২০", offerEnd: "",
     heroVideo: "",
     about: "বাড়ির মুরগি একটি ছোট্ট পারিবারিক উদ্যোগ — সব মুরগি আমাদের বাড়িতেই পালিত। এখানে মুরগিগুলো খোলা পরিবেশে ঘোরাফেরা করে, প্রাকৃতিক খাবার খায় আর যত্নে বড় হয়। আমরা বিশ্বাস করি — ভালো যত্নেই ভালো মান। তাই প্রতিটি মুরগি ও ডিমের পেছনে আছে আমাদের প্রতিদিনের পরিশ্রম আর ভালোবাসা।",
     phone: "01704081819", whatsapp: "01704081819",
@@ -911,6 +921,7 @@ function loadData() {
   if (DB.settings && DB.settings.offerText === undefined) DB.settings.offerText = "আজকের অফার!";
   if (DB.settings && DB.settings.offerProduct === undefined) DB.settings.offerProduct = "দেশি মুরগি";
   if (DB.settings && DB.settings.offerPrice === undefined) DB.settings.offerPrice = "কেজি মাত্র ৳২২০";
+  if (DB.settings && DB.settings.offerEnd === undefined) DB.settings.offerEnd = "";
   if (DB.settings && DB.settings.deliveryCharge === undefined) DB.settings.deliveryCharge = "";
   if (DB.settings && DB.settings.deliveryNote === undefined) DB.settings.deliveryNote = "ডেলিভারি চার্জ এলাকা অনুযায়ী — অর্ডারের সময় জানিয়ে দেওয়া হবে।";
 }
@@ -995,6 +1006,7 @@ function applySettings() {
   $("offerText").textContent = s.offerText || "আজকের অফার!";
   const op = $("offerProduct"); op.textContent = s.offerProduct || ""; op.style.display = s.offerProduct ? "" : "none";
   $("offerPrice").textContent = s.offerPrice || "";
+  startOfferTimer();
   $("cPhone").textContent = s.phone; $("cPhone").href = "tel:" + s.phone;
   $("fPhone").textContent = "📞 " + s.phone; $("fPhone").href = "tel:" + s.phone;
   $("cWa").href = waLink("আসসালামু আলাইকুম, বাড়ির মুরগি সম্পর্কে জানতে চাই।");
@@ -1003,6 +1015,32 @@ function applySettings() {
   if (s.mapEmbed) $("cMap").src = s.mapEmbed;
   else $("cMap").src = "https://www.google.com/maps?q=" + encodeURIComponent(s.address) + "&output=embed";
   $("fFb").href = s.facebook || "#"; $("fYt").href = s.youtube || "#"; $("fTk").href = s.tiktok || "#";
+}
+/* ---------- অফার কাউন্টডাউন (Admin → সেটিংস → অফার শেষের সময়) ---------- */
+const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+const toBn = n => String(n).padStart(2, "0").replace(/\d/g, d => BN_DIGITS[d]);
+let offerTimerIv = null;
+function startOfferTimer() {
+  const el = $("offerTimer"); if (!el) return;
+  if (offerTimerIv) { clearInterval(offerTimerIv); offerTimerIv = null; }
+  const endStr = (DB.settings.offerEnd || "").trim();
+  const end = endStr ? new Date(endStr).getTime() : NaN;
+  if (!endStr || isNaN(end)) { el.style.display = "none"; el.innerHTML = ""; return; }
+  const tick = () => {
+    let diff = end - Date.now();
+    if (diff <= 0) { el.style.display = "none"; el.innerHTML = ""; clearInterval(offerTimerIv); offerTimerIv = null; return; }
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const sec = Math.floor(diff / 1000);
+    const box = (v, lab) => `<span class="tm-box"><b>${toBn(v)}</b><i>${lab}</i></span>`;
+    el.innerHTML = `<span class="tm-lab">⏰ অফার শেষ হতে বাকি:</span>` +
+      (d > 0 ? box(d, "দিন") + `<span class="tm-sep">:</span>` : "") +
+      box(h, "ঘণ্টা") + `<span class="tm-sep">:</span>` + box(m, "মিনিট") + `<span class="tm-sep">:</span>` + box(sec, "সেকেন্ড");
+    el.style.display = "flex";
+  };
+  tick();
+  offerTimerIv = setInterval(tick, 1000);
 }
 function renderCats() {
   const cats = ["সব", ...DB.categories];
@@ -1318,26 +1356,36 @@ function renderAdmin() {
   $("ap-settings").innerHTML = `
     <h3>⚙️ সাইট সেটিংস</h3>
     <form onsubmit="saveSettings(event)">
+      <div class="grp">📋 সাধারণ তথ্য</div>
       <div class="two">
         <div class="fld"><label>ব্র্যান্ডের নাম</label><input id="sBrand" value="${esc(s.brand)}"></div>
         <div class="fld"><label>মোবাইল নম্বর</label><input id="sPhone" value="${esc(s.phone)}"></div>
         <div class="fld"><label>WhatsApp নম্বর</label><input id="sWa" value="${esc(s.whatsapp)}"></div>
-        <div class="fld"><label>ডেলিভারি চার্জ (৳) — খালি রাখলে অর্ডারে "অর্ডারের সময় জানানো হবে" দেখাবে</label><input id="sDelC" type="number" min="0" placeholder="যেমন: 60" value="${esc(s.deliveryCharge ?? "")}"></div>
-        <div class="fld"><label>ডেলিভারি নোট (অর্ডার ফর্মে দেখাবে)</label><input id="sDelN" value="${esc(s.deliveryNote || "")}"></div>
         <div class="fld"><label>ঠিকানা</label><input id="sAddr" value="${esc(s.address)}"></div>
         <div class="fld"><label>Facebook লিংক</label><input id="sFb" value="${esc(s.facebook)}"></div>
         <div class="fld"><label>YouTube লিংক</label><input id="sYt" value="${esc(s.youtube)}"></div>
         <div class="fld"><label>TikTok লিংক</label><input id="sTk" value="${esc(s.tiktok)}"></div>
         <div class="fld"><label>Google Maps Embed লিংক (ঐচ্ছিক)</label><input id="sMap" value="${esc(s.mapEmbed)}"></div>
       </div>
+      <div class="grp">🚚 ডেলিভারি</div>
+      <div class="two">
+        <div class="fld"><label>ডেলিভারি চার্জ (৳) — খালি রাখলে অর্ডারে "অর্ডারের সময় জানানো হবে" দেখাবে</label><input id="sDelC" type="number" min="0" placeholder="যেমন: 60" value="${esc(s.deliveryCharge ?? "")}"></div>
+        <div class="fld"><label>ডেলিভারি নোট (অর্ডার ফর্মে দেখাবে)</label><input id="sDelN" value="${esc(s.deliveryNote || "")}"></div>
+      </div>
+      <div class="grp">🖼️ হিরো সেকশন</div>
       <div class="fld"><label>হিরো শিরোনাম</label><input id="sHeroT" value="${esc(s.heroTitle)}"></div>
       <div class="fld"><label>হিরো সাবটাইটেল</label><textarea id="sHeroS" rows="2">${esc(s.heroSub)}</textarea></div>
       <div class="fld"><label>🎬 হিরো ব্যাকগ্রাউন্ড ভিডিও লিংক (MP4, ঐচ্ছিক — খালি রাখলে ছবি চলবে)</label><input id="sHeroV" placeholder="https://…/video.mp4" value="${esc(s.heroVideo || "")}"></div>
+      <div class="grp">🏷️ অফার কার্ড</div>
       <div class="two">
         <div class="fld"><label>অফার কার্ডের শিরোনাম</label><input id="sOfferT" value="${esc(s.offerText || "")}" placeholder="আজকের অফার!"></div>
         <div class="fld"><label>অফার কার্ডের পণ্যের নাম</label><input id="sOfferProd" value="${esc(s.offerProduct || "")}" placeholder="দেশি মুরগি"></div>
       </div>
-      <div class="fld"><label>অফার কার্ডের দাম/লেখা</label><input id="sOfferP" value="${esc(s.offerPrice || "")}" placeholder="কেজি মাত্র ৳২২০"></div>
+      <div class="two">
+        <div class="fld"><label>অফার কার্ডের দাম/লেখা</label><input id="sOfferP" value="${esc(s.offerPrice || "")}" placeholder="কেজি মাত্র ৳২২০"></div>
+        <div class="fld"><label>⏰ অফার শেষের সময় (কাউন্টডাউন টাইমার)</label><input id="sOfferEnd" type="datetime-local" value="${esc(s.offerEnd || "")}"><div class="hint">সময় বসালে অফার কার্ডে লাইভ কাউন্টডাউন (দিন/ঘণ্টা/মিনিট/সেকেন্ড) দেখাবে। সময় শেষ হলে টাইমার নিজে লুকিয়ে যাবে। খালি রাখলে টাইমার দেখাবে না।</div></div>
+      </div>
+      <div class="grp">📝 অন্যান্য</div>
       <div class="fld"><label>আমাদের সম্পর্কে লেখা</label><textarea id="sAbout" rows="4">${esc(s.about)}</textarea></div>
       <div class="fld"><label>নতুন Admin PIN</label><input id="sPin" value="${esc(s.pin)}"></div>
       <button class="btn" type="submit">💾 সেভ করুন</button>
@@ -1416,6 +1464,7 @@ function saveSettings(e) {
     facebook: $("sFb").value, youtube: $("sYt").value, tiktok: $("sTk").value, mapEmbed: $("sMap").value,
     heroTitle: $("sHeroT").value, heroSub: $("sHeroS").value, heroVideo: $("sHeroV").value.trim(),
     offerText: $("sOfferT").value.trim(), offerProduct: $("sOfferProd").value.trim(), offerPrice: $("sOfferP").value.trim(),
+    offerEnd: $("sOfferEnd").value,
     about: $("sAbout").value, pin: $("sPin").value || "2026"
   });
   saveData(); applySettings(); initParallax(); toast("✅ সেটিংস সেভ হয়েছে");
