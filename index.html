@@ -238,6 +238,44 @@ footer .adminlink{opacity:.6;font-size:.85rem}
 .sheet{background:var(--paper);border-radius:20px;max-width:780px;width:100%;padding:24px;position:relative;animation:pop .3s ease;box-shadow:var(--shadow)}
 @keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sheet .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:var(--cream2);font-size:1.1rem;z-index:3}
+
+/* ---------- PREMIUM ORDER ---------- */
+.ord-sheet{max-width:560px;padding:0;overflow:hidden}
+.ord-head{background:linear-gradient(120deg,#173d24,#1c6b3c);color:#fff;padding:20px 24px 16px}
+.ord-head h3{color:#fff;font-size:1.35rem}
+.ord-head p{color:#cfe6d4;font-size:.92rem}
+.ord-body{padding:20px 24px 24px}
+.ord-prod{display:flex;gap:14px;align-items:center;background:var(--cream2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
+.ord-prod img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none}
+.ord-prod .nm{font-weight:700;color:var(--green);font-size:1.08rem;line-height:1.3}
+.ord-prod .pr{color:var(--ink);font-weight:700}
+.ord-prod .pr s{color:var(--mute);font-weight:400;font-size:.9rem;margin-left:6px}
+.ord-qtyrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ord-qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.ord-qty button{width:46px;height:46px;font-size:1.3rem;font-weight:700;color:var(--green);background:var(--cream2);flex:none}
+.ord-qty button:active{background:var(--gold2)}
+.ord-qty input{width:58px;text-align:center;border:none!important;font-size:1.1rem;font-weight:700;padding:8px 2px!important;box-shadow:none!important;border-radius:0!important}
+.ord-sum{background:#fff;border:1.5px dashed var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.ord-sum .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.98rem}
+.ord-sum .r.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.12rem;color:var(--green)}
+.ord-sum .note2{font-size:.86rem;color:var(--mute);margin-top:4px}
+.ord-cta{display:flex;gap:10px;flex-wrap:wrap}
+.ord-cta .btn.wa{flex:1.6;min-width:200px;font-size:1.08rem;padding:15px 20px}
+.ord-cta .btn.call{flex:1;min-width:130px;background:#fff;color:var(--green);border:1.5px solid var(--green3);box-shadow:none}
+.ord-cta .btn.call:hover{background:var(--cream2)}
+.ord-trust{display:flex;gap:14px;justify-content:center;margin-top:14px;font-size:.85rem;color:var(--mute);flex-wrap:wrap;text-align:center}
+.ord-stockmsg{background:#fdeee7;border:1px solid #f3c4ad;color:#9a3b12;border-radius:11px;padding:11px 14px;font-weight:600;margin-bottom:14px;text-align:center}
+@keyframes slideUp{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@media(min-width:641px){#ordModal{align-items:safe center}}
+@media(max-width:640px){
+  #ordModal{padding:0}
+  #ordModal .ord-sheet{max-width:none;min-height:100dvh;border-radius:0;animation:slideUp .35s ease}
+  .ord-body{padding:18px 18px 26px}
+  .ord-prod img{width:72px;height:72px}
+  .ord-cta{position:sticky;bottom:0;background:var(--paper);padding:12px 0 calc(4px + env(safe-area-inset-bottom));margin-top:4px}
+}
+.pd-video{margin-top:12px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.pd-video iframe,.pd-video video{width:100%;height:100%;border:0;display:block}
 .pd-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
 @media(max-width:700px){.pd-grid{grid-template-columns:1fr}}
 .pd-imgs .main{border-radius:14px;overflow:hidden}
@@ -535,18 +573,49 @@ footer .adminlink{opacity:.6;font-size:.85rem}
 
 <!-- ORDER -->
 <div class="modal" id="ordModal">
-  <div class="sheet" style="max-width:520px">
+  <div class="sheet ord-sheet">
     <button class="x" onclick="closeModal('ordModal')">✕</button>
-    <h3 style="margin-bottom:6px">অর্ডার করুন</h3>
-    <p id="ordProd" style="color:var(--mute);margin-bottom:14px"></p>
-    <form onsubmit="submitOrder(event)">
-      <div class="fld"><label>আপনার নাম *</label><input id="oName" required placeholder="নাম লিখুন"></div>
-      <div class="fld"><label>মোবাইল নম্বর *</label><input id="oPhone" required placeholder="01XXXXXXXXX"></div>
-      <div class="fld"><label>ঠিকানা *</label><textarea id="oAddr" rows="2" required placeholder="বাসা/গ্রাম, উপজেলা, জেলা"></textarea></div>
-      <div class="fld"><label>পরিমাণ *</label><input id="oQty" type="number" min="1" value="1" required></div>
-      <div class="fld" style="background:var(--cream2);border-radius:11px;padding:10px 14px"><b>মোট: <span id="ordTotal">৳0</span></b></div>
-      <button class="btn wa" type="submit" style="width:100%">💬 WhatsApp-এ অর্ডার পাঠান</button>
-    </form>
+    <div class="ord-head">
+      <h3>🛒 অর্ডার করুন</h3>
+      <p>তথ্য দিন — অর্ডার সরাসরি আমাদের WhatsApp-এ যাবে</p>
+    </div>
+    <div class="ord-body">
+      <div class="ord-prod">
+        <img id="ordImg" src="" alt="">
+        <div>
+          <div class="nm" id="ordName"></div>
+          <div class="pr" id="ordPrice"></div>
+          <div id="ordChips" style="margin-top:4px"></div>
+        </div>
+      </div>
+      <div class="ord-stockmsg" id="ordStockMsg" style="display:none"></div>
+      <form onsubmit="submitOrder(event)" id="ordForm">
+        <div class="ord-qtyrow">
+          <label style="font-weight:600" for="oQty">পরিমাণ</label>
+          <div class="ord-qty">
+            <button type="button" onclick="ordStep(-1)" aria-label="পরিমাণ কমান">−</button>
+            <input id="oQty" type="number" min="1" max="999" value="1" required oninput="updOrdTotal()">
+            <button type="button" onclick="ordStep(1)" aria-label="পরিমাণ বাড়ান">+</button>
+          </div>
+          <span id="ordUnit" style="color:var(--mute)"></span>
+        </div>
+        <div class="fld"><label>আপনার নাম *</label><input id="oName" required placeholder="নাম লিখুন" autocomplete="name"></div>
+        <div class="fld"><label>মোবাইল নম্বর *</label><input id="oPhone" required placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel"></div>
+        <div class="fld"><label>ঠিকানা *</label><textarea id="oAddr" rows="2" required placeholder="বাসা/গ্রাম, উপজেলা, জেলা"></textarea></div>
+        <div class="fld"><label>নোট (ঐচ্ছিক)</label><input id="oNote" placeholder="বিশেষ কিছু বলতে চাইলে লিখুন"></div>
+        <div class="ord-sum">
+          <div class="r"><span id="ordSubLab">পণ্যের দাম</span><span id="ordSub">৳0</span></div>
+          <div class="r"><span>ডেলিভারি চার্জ</span><span id="ordDel">—</span></div>
+          <div class="r tot"><span>সর্বমোট</span><span id="ordTotal">৳0</span></div>
+          <div class="note2" id="ordDelNote"></div>
+        </div>
+        <div class="ord-cta">
+          <button class="btn wa" type="submit" id="ordWaBtn">💬 WhatsApp-এ অর্ডার পাঠান</button>
+          <a class="btn call" id="ordCallBtn" href="#">📞 কল করুন</a>
+        </div>
+        <div class="ord-trust"><span>✅ ক্যাশ অন ডেলিভারি</span><span>🌿 সরাসরি খামার থেকে</span><span>📦 যত্নে প্যাকিং</span></div>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -621,6 +690,7 @@ const DEFAULT_DATA = {
     heroVideo: "",
     about: "বাড়ির মুরগি একটি ছোট্ট পারিবারিক খামার। এখানে মুরগিগুলো খোলা পরিবেশে ঘোরাফেরা করে, প্রাকৃতিক খাবার খায় আর যত্নে বড় হয়। আমরা বিশ্বাস করি — ভালো যত্নেই ভালো মান। তাই প্রতিটি মুরগি ও ডিমের পেছনে আছে আমাদের প্রতিদিনের পরিশ্রম আর ভালোবাসা।",
     phone: "01704081819", whatsapp: "01704081819",
+    deliveryCharge: "", deliveryNote: "ডেলিভারি চার্জ এলাকা অনুযায়ী — অর্ডারের সময় জানিয়ে দেওয়া হবে।",
     address: "বাংলাদেশ", mapEmbed: "",
     facebook: "", youtube: "", tiktok: "",
     pin: "2026"
@@ -656,6 +726,8 @@ function loadData() {
   catch (e) { DB = structuredClone(DEFAULT_DATA); }
   // migration: নতুন ফিল্ড যোগ (পুরনো ডাটা থাকলেও)
   if (DB.settings && DB.settings.heroVideo === undefined) DB.settings.heroVideo = "";
+  if (DB.settings && DB.settings.deliveryCharge === undefined) DB.settings.deliveryCharge = "";
+  if (DB.settings && DB.settings.deliveryNote === undefined) DB.settings.deliveryNote = "ডেলিভারি চার্জ এলাকা অনুযায়ী — অর্ডারের সময় জানিয়ে দেওয়া হবে।";
 }
 function saveData() {
   if (USE_FIREBASE && window.__fbSave) { window.__fbSave(DB); return; }
@@ -795,7 +867,7 @@ function renderProducts() {
     const canOrder = p.stock === "in" || p.stock === "new";
     return `<article class="card">
       <div class="im"><img src="${esc(p.imgs[0] || "")}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='img/hero-farm.jpg'">
-        ${off ? `<span class="chip off offb">-${off}% ছাড়</span>` : ""}<span class="chip ${st[1]} st">${st[0]}</span></div>
+        ${off ? `<span class="chip off offb">-${off}% ছাড়</span>` : ""}<span class="chip ${st[1]} st">${st[0]}</span>${p.video ? `<span class="chip" style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff">🎬 ভিডিও</span>` : ""}</div>
       <div class="bd"><span class="catlab">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p class="ds">${esc(p.desc)}</p>${priceHTML(p)}
         <div class="row">
           <button class="btn" onclick="openProduct('${p.id}')">বিস্তারিত</button>
@@ -810,6 +882,7 @@ function renderDeal() {
   const sec = $("dealSec");
   if (!withOff.length) { sec.style.display = "none"; return; }
   const p = withOff[0];
+  const canOrder = p.stock === "in" || p.stock === "new";
   sec.style.display = "block";
   $("dealBox").innerHTML = `
     <div class="ph"><img src="${esc(p.imgs[0] || "")}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='img/hero-farm.jpg'"></div>
@@ -819,7 +892,7 @@ function renderDeal() {
       <p>${esc(p.desc)}</p>
       ${priceHTML(p)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-        <button class="btn gold" onclick="openOrder('${p.id}')">🛒 এখনই অর্ডার করুন</button>
+        <button class="btn gold" ${canOrder ? "" : "disabled"} onclick="openOrder('${p.id}')">${canOrder ? "🛒 এখনই অর্ডার করুন" : "অর্ডার বন্ধ"}</button>
         <button class="btn ghost" onclick="openProduct('${p.id}')">বিস্তারিত দেখুন</button>
       </div>
     </div>`;
@@ -835,6 +908,7 @@ function openProduct(id) {
       <div class="pd-imgs">
         <div class="main"><img id="pdMain" src="${esc(p.imgs[0] || "")}" alt="${esc(p.name)}" onerror="this.src='img/hero-farm.jpg'"></div>
         <div class="pd-thumbs">${(p.imgs || []).map((im, i) => `<img src="${esc(im)}" class="${i === 0 ? "on" : ""}" onclick="pdSwap(this,'${esc(im)}')" onerror="this.remove()">`).join("")}</div>
+        ${p.video ? `<div class="pd-video">${ytId(p.video) ? `<iframe src="https://www.youtube.com/embed/${ytId(p.video)}" allowfullscreen loading="lazy" title="পণ্যের ভিডিও"></iframe>` : `<video src="${esc(p.video)}" controls playsinline preload="metadata"></video>`}</div><div style="text-align:center;margin-top:6px;color:var(--mute);font-size:.9rem">🎬 পণ্যের ভিডিও</div>` : ""}
       </div>
       <div>
         <span class="catlab" style="font-size:.82rem;font-weight:600;color:var(--brown)">${esc(p.cat)}</span>
@@ -861,23 +935,55 @@ function shareProduct(id) {
   else toast(url);
 }
 let ordId = null;
+function ordDelivery() { const d = parseFloat(DB.settings.deliveryCharge); return isNaN(d) ? 0 : Math.max(0, d); }
 function openOrder(id) {
   const p = DB.products.find(x => x.id === id); if (!p) return;
+  const st = STOCK[p.stock] || STOCK.in;
+  const canOrder = p.stock === "in" || p.stock === "new";
   ordId = id;
-  $("ordProd").textContent = p.name + " — ৳" + p.price + " (" + (p.unit || "") + ")";
-  $("oQty").value = 1; updOrdTotal();
-  closeModal("pdModal"); $("ordModal").classList.add("open");
+  $("ordImg").src = p.imgs[0] || "img/hero-farm.jpg";
+  $("ordImg").alt = p.name;
+  $("ordName").textContent = p.name;
+  const off = offPct(p);
+  $("ordPrice").innerHTML = "৳" + p.price.toLocaleString("bn-BD") + (p.old > p.price ? `<s>৳${p.old.toLocaleString("bn-BD")}</s>` : "") + ` <span style="color:var(--mute);font-weight:400;font-size:.9rem">${esc(p.unit || "")}</span>`;
+  $("ordChips").innerHTML = `<span class="chip ${st[1]}">${st[0]}</span>` + (off ? ` <span class="chip off">-${off}% ছাড়</span>` : "");
+  $("ordUnit").textContent = p.unit || "";
+  $("oQty").value = 1;
+  const msg = $("ordStockMsg");
+  if (!canOrder) { msg.textContent = p.stock === "out" ? "⚠️ দুঃখিত, এই পণ্যটা এখন স্টকে নেই।" : "⚠️ এই পণ্যের অর্ডার এখন বন্ধ আছে।"; msg.style.display = "block"; }
+  else msg.style.display = "none";
+  $("ordWaBtn").disabled = !canOrder;
+  $("ordCallBtn").href = "tel:" + (DB.settings.phone || "01704081819");
+  $("ordDelNote").textContent = DB.settings.deliveryNote || "";
+  updOrdTotal();
+  closeModal("pdModal");
+  $("ordModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function ordStep(d) {
+  const q = $("oQty");
+  q.value = Math.min(999, Math.max(1, (+q.value || 1) + d));
+  updOrdTotal();
 }
 function updOrdTotal() {
   const p = DB.products.find(x => x.id === ordId); if (!p) return;
   const qty = Math.max(1, +$("oQty").value || 1);
-  $("ordTotal").textContent = "৳" + (p.price * qty).toLocaleString("bn-BD");
+  const sub = p.price * qty, del = ordDelivery();
+  $("ordSubLab").textContent = `পণ্যের দাম (৳${p.price.toLocaleString("bn-BD")} × ${qty})`;
+  $("ordSub").textContent = "৳" + sub.toLocaleString("bn-BD");
+  $("ordDel").textContent = del > 0 ? "৳" + del.toLocaleString("bn-BD") : "অর্ডারের সময় জানানো হবে";
+  $("ordTotal").textContent = "৳" + (sub + del).toLocaleString("bn-BD") + (del > 0 ? "" : " + ডেলিভারি");
 }
 function submitOrder(e) {
   e.preventDefault();
   const p = DB.products.find(x => x.id === ordId); if (!p) return;
+  if (!(p.stock === "in" || p.stock === "new")) { toast("⚠️ এই পণ্যের অর্ডার এখন নেওয়া হচ্ছে না"); return; }
+  const phone = $("oPhone").value.replace(/[\s-]/g, "");
+  if (!/^01\d{9}$/.test(phone)) { toast("⚠️ সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)"); $("oPhone").focus(); return; }
   const qty = Math.max(1, +$("oQty").value || 1);
-  const msg = `আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।\n\n🛒 পণ্য: ${p.name}\n💰 দাম: ৳${p.price} (${p.unit || ""})\n🔢 পরিমাণ: ${qty}\n💵 মোট: ৳${p.price * qty}\n\n👤 নাম: ${$("oName").value}\n📞 মোবাইল: ${$("oPhone").value}\n📍 ঠিকানা: ${$("oAddr").value}`;
+  const sub = p.price * qty, del = ordDelivery();
+  const note = $("oNote").value.trim();
+  const msg = `আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।\n\n🛒 পণ্য: ${p.name}\n💰 দাম: ৳${p.price} (${p.unit || ""})\n🔢 পরিমাণ: ${qty}\n🧾 পণ্যের মোট: ৳${sub}\n🚚 ডেলিভারি চার্জ: ${del > 0 ? "৳" + del : "অর্ডারের সময় জানাবেন"}\n💵 সর্বমোট: ৳${sub + del}${del > 0 ? "" : " + ডেলিভারি চার্জ"}\n\n👤 নাম: ${$("oName").value.trim()}\n📞 মোবাইল: ${phone}\n📍 ঠিকানা: ${$("oAddr").value.trim()}${note ? "\n📝 নোট: " + note : ""}`;
   window.open(waLink(msg), "_blank");
   closeModal("ordModal"); toast("✅ WhatsApp-এ অর্ডার পাঠানো হচ্ছে…");
 }
@@ -886,7 +992,7 @@ function sendContact(e) {
   const msg = `আসসালামু আলাইকুম, আমি ${$("cfName").value}।\n📞 মোবাইল: ${$("cfPhone").value}\n💬 বার্তা: ${$("cfMsg").value}`;
   window.open(waLink(msg), "_blank");
 }
-function closeModal(id) { $(id).classList.remove("open"); if (id === "pdModal") { history.replaceState(null, "", location.pathname); document.title = "বাড়ির মুরগি — প্রকৃতির যত্নে, আমাদের বাড়ির মুরগি"; } }
+function closeModal(id) { $(id).classList.remove("open"); if (id === "ordModal") document.body.style.overflow = ""; if (id === "pdModal") { history.replaceState(null, "", location.pathname); document.title = "বাড়ির মুরগি — প্রকৃতির যত্নে, আমাদের বাড়ির মুরগি"; } }
 function renderStats() {
   const s = DB.stats;
   const items = [["chickens", "মোট মুরগি"], ["eggs", "প্রতিদিন ডিম"], ["years", "বছরের অভিজ্ঞতা"], ["customers", "সন্তুষ্ট গ্রাহক"]].filter(([k]) => String(s[k] ?? "").trim() !== "");
@@ -962,6 +1068,8 @@ function renderAdmin() {
       <div class="fld"><label>বিবরণ</label><textarea id="apDesc" rows="3">${esc(p?.desc || "")}</textarea></div>
       <div class="fld"><label>ছবির লিংক (প্রতি লাইনে একটা করে)</label><textarea id="apImgs" rows="3" placeholder="img/desi.jpg">${esc((p?.imgs || []).join("\n"))}</textarea></div>
       <div class="fld"><label>অথবা ছবি আপলোড করুন</label><input id="apFile" type="file" accept="image/*" multiple onchange="apFiles(this)"></div>
+      <div class="fld"><label>🎬 পণ্যের ভিডিও লিংক (YouTube অথবা MP4, ঐচ্ছিক)</label><input id="apVideo" placeholder="https://youtube.com/watch?v=… অথবা ভিডিও ফাইলের লিংক" value="${esc(p?.video || "")}"></div>
+      <div class="fld"><label>অথবা ভিডিও ফাইল আপলোড করুন (ছোট ফাইল)</label><input id="apVideoFile" type="file" accept="video/*" onchange="galFile(this,'apVideo')"></div>
       <div class="two">
         <div class="fld"><label>SEO Title</label><input id="apSeoT" value="${esc(p?.seoT || "")}"></div>
         <div class="fld"><label>SEO Description</label><input id="apSeoD" value="${esc(p?.seoD || "")}"></div>
@@ -1039,6 +1147,8 @@ function renderAdmin() {
         <div class="fld"><label>ব্র্যান্ডের নাম</label><input id="sBrand" value="${esc(s.brand)}"></div>
         <div class="fld"><label>মোবাইল নম্বর</label><input id="sPhone" value="${esc(s.phone)}"></div>
         <div class="fld"><label>WhatsApp নম্বর</label><input id="sWa" value="${esc(s.whatsapp)}"></div>
+        <div class="fld"><label>ডেলিভারি চার্জ (৳) — খালি রাখলে অর্ডারে "অর্ডারের সময় জানানো হবে" দেখাবে</label><input id="sDelC" type="number" min="0" placeholder="যেমন: 60" value="${esc(s.deliveryCharge ?? "")}"></div>
+        <div class="fld"><label>ডেলিভারি নোট (অর্ডার ফর্মে দেখাবে)</label><input id="sDelN" value="${esc(s.deliveryNote || "")}"></div>
         <div class="fld"><label>ঠিকানা</label><input id="sAddr" value="${esc(s.address)}"></div>
         <div class="fld"><label>Facebook লিংক</label><input id="sFb" value="${esc(s.facebook)}"></div>
         <div class="fld"><label>YouTube লিংক</label><input id="sYt" value="${esc(s.youtube)}"></div>
@@ -1082,7 +1192,7 @@ function saveProduct(e) {
   const data = {
     name: $("apName").value.trim(), cat: $("apCat").value, price: +$("apPrice").value || 0,
     old: +$("apOld").value || 0, unit: $("apUnit").value.trim(), stock: $("apStock").value,
-    desc: $("apDesc").value.trim(), imgs: imgs.length ? imgs : ["img/hero-farm.jpg"],
+    desc: $("apDesc").value.trim(), imgs: imgs.length ? imgs : ["img/hero-farm.jpg"], video: $("apVideo").value.trim(),
     seoT: $("apSeoT").value.trim(), seoD: $("apSeoD").value.trim(), on: $("apOn").checked
   };
   if (editId) { Object.assign(DB.products.find(x => x.id === editId), data); toast("✅ পণ্য আপডেট হয়েছে"); }
@@ -1122,6 +1232,7 @@ function saveSettings(e) {
   e.preventDefault();
   Object.assign(DB.settings, {
     brand: $("sBrand").value, phone: $("sPhone").value, whatsapp: $("sWa").value, address: $("sAddr").value,
+    deliveryCharge: $("sDelC").value.trim(), deliveryNote: $("sDelN").value.trim(),
     facebook: $("sFb").value, youtube: $("sYt").value, tiktok: $("sTk").value, mapEmbed: $("sMap").value,
     heroTitle: $("sHeroT").value, heroSub: $("sHeroS").value, heroVideo: $("sHeroV").value.trim(), about: $("sAbout").value, pin: $("sPin").value || "2026"
   });
