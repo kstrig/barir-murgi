@@ -3,23 +3,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>বাড়ির মুরগি | Barir Murgi – দেশি মুরগি ও হাঁস, গ্রামে হোম ডেলিভারি</title>
 <!-- SEO (added 2026-12-18) -->
-<meta name="description" content="বাড়ির মুরগি (Barir Murgi) — খাঁটি দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
+<meta name="description" content="বাড়ির মুরগি (Barir Murgi) — বাড়িতে পালিত দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
 <meta name="keywords" content="বাড়ির মুরগি, barir murgi, দেশি মুরগি, deshi murgi, দেশি হাঁস, মুরগি কিনুন, poultry farm bangladesh">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kstrig.github.io/barir-murgi/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="বাড়ির মুরগি">
 <meta property="og:title" content="বাড়ির মুরগি | Barir Murgi – দেশি মুরগি ও হাঁস, গ্রামে হোম ডেলিভারি">
-<meta property="og:description" content="বাড়ির মুরগি (Barir Murgi) — খাঁটি দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
+<meta property="og:description" content="বাড়ির মুরগি (Barir Murgi) — বাড়িতে পালিত দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
 <meta property="og:url" content="https://kstrig.github.io/barir-murgi/">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:image" content="https://kstrig.github.io/barir-murgi/img/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="বাড়ির মুরগি | Barir Murgi – দেশি মুরগি ও হাঁস, গ্রামে হোম ডেলিভারি">
-<meta name="twitter:description" content="বাড়ির মুরগি (Barir Murgi) — খাঁটি দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
+<meta name="twitter:description" content="বাড়ির মুরগি (Barir Murgi) — বাড়িতে পালিত দেশি মুরগি ও হাঁসের অনলাইন দোকান। গ্রামে হোম ডেলিভারি, WhatsApp-এ সহজ অর্ডার। Deshi murgi, hasher mangsho order korun ghore boshe.">
 <meta name="twitter:image" content="https://kstrig.github.io/barir-murgi/img/logo.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "বাড়ির মুরগি (Barir Murgi)", "url": "https://kstrig.github.io/barir-murgi/", "description": "দেশি মুরগি ও হাঁসের অনলাইন দোকান, গ্রামে হোম ডেলিভারি।"}</script>
 <!-- /SEO -->
@@ -1516,7 +1516,7 @@ function initDesktop(){
   if(!document.querySelector('meta[name="description"]')){ const md=document.createElement("meta"); md.name="description"; md.content="বাড়ির মুরগি — যত্নে পালিত দেশি মুরগি ও টাটকা ডিম, সরাসরি আমাদের বাড়ি থেকে গ্রামে হোম ডেলিভারি।"; document.head.appendChild(md); }
   // header logo: Boss's new ChatGPT logo (square badge crop); his AIDA link is sign-in-walled
   const logoImg=$('header a[href="#home"] img'); if(logoImg){ logoImg.src="img/logo-header.png"; logoImg.alt="বাড়ির মুরগি"; }
-  const fav=document.createElement("link"); fav.rel="icon"; fav.type="image/png"; fav.href="img/favicon.png"; document.head.appendChild(fav);
+  if(!document.querySelector('link[rel="icon"]')){ const fav=document.createElement("link"); fav.rel="icon"; fav.type="image/png"; fav.href="img/favicon-192.png"; document.head.appendChild(fav); }
   // Boss's order: trust card — local delivery wording; WhatsApp order instead of 24/7 (rendered text only)
   const waNumT=bn2en(DB.settings.whatsapp||"01704081819").replace(/[^0-9]/g,"");
   $$('section[aria-label="সেবার বৈশিষ্ট্য"] span').forEach(sp=>{
