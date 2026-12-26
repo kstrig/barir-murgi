@@ -1635,7 +1635,6 @@ function renderFooter(){
     </div>
     <div class="bm-foot-bottom">
       <span>© ${esc(sn)} — সর্বস্বত্ব সংরক্ষিত</span>
-      <a href="#" id="bmAdminLink">2026</a>
     </div>`;
   foot.querySelectorAll("[data-bm-fnav]").forEach(a=>a.onclick=()=>{ const w=a.dataset.bmFnav; if(w==="about") scrollToSec("#bmAboutSec"); else if(w==="contact") scrollToSec("#bmContactSec"); else navTo(w); });
   foot.querySelectorAll("[data-bm-fcat]").forEach(a=>a.onclick=()=>pickCat(a.dataset.bmFcat));
@@ -1733,6 +1732,8 @@ function renderAll(){ renderCatCards(); renderChips(); renderProducts(); renderS
 document.addEventListener("DOMContentLoaded",()=>{
   wireHis(); initDesktop(); initHeroScene(); renderAll();
   if(location.hash.startsWith("#product-")) openProduct(location.hash.replace("#product-",""));
+  function checkAdminHash(){ if(location.hash==="#admin"){ $("#bmPinErr").style.display="none"; $("#bmPinInput").value=""; openOverlay("#bmPinModal"); } }
+  checkAdminHash(); window.addEventListener("hashchange",checkAdminHash);
 });
 })();
 
